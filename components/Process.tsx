@@ -13,7 +13,7 @@
  */
 
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { MessageSquare, Search, PenTool, Code2, Rocket, BarChart, X, CheckCircle2 } from "lucide-react";
+import { MessageSquare, Search, PenTool, Code2, Rocket, BarChart, CheckCircle2, Clock } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTheme } from '@/context/ThemeContext';
 
@@ -131,7 +131,7 @@ const steps = [
 
 export default function Process() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [selectedStep, setSelectedStep] = useState<number | null>(null);
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const { isDark } = useTheme();
 
   // Scroll-based animation - synced with scroll position
@@ -154,14 +154,15 @@ export default function Process() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#f6ff82] rounded-full mb-6"><span className="w-2 h-2 bg-[#003942] rounded-full" />
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#f6ff82] rounded-full mb-6">
+              <span className="w-2 h-2 bg-[#003942] rounded-full" />
               <span className="text-sm font-medium text-[#003942]">How We Work</span>
             </div>
             <h2 className={`text-4xl md:text-5xl font-bold mb-4 ${isDark ? 'text-white' : 'text-[#003942]'}`}>
               Our <span className={`${isDark ? 'text-transparent bg-clip-text bg-gradient-to-r from-[#f6ff82] to-[#d4e682]' : 'text-transparent bg-clip-text bg-gradient-to-r from-[#003942] to-[#005f73]'}`}>Process</span>
             </h2>
             <p className={`text-lg max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-              A proven 6-step workflow designed to deliver exceptional results. Click on any stage to learn more.
+              A proven 6-step workflow designed to deliver exceptional results. Hover over any stage to learn more.
             </p>
           </motion.div>
 
@@ -184,13 +185,14 @@ export default function Process() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 + 0.2, duration: 0.5 }}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  onClick={() => setSelectedStep(index)}
-                  className="flex flex-col items-center text-center cursor-pointer group transition-all duration-300"
+                  onHoverStart={() => setHoveredStep(index)}
+                  onHoverEnd={() => setHoveredStep(null)}
+                  className="flex flex-col items-center text-center cursor-pointer group relative"
                 >
                   {/* Step Circle - Animated based on scroll with gradient */}
                   <motion.div
                     className={`w-20 h-20 lg:w-28 lg:h-28 rounded-full flex items-center justify-center border-4 shadow-xl mb-4 relative transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-[#f6ff82]/20`}
+                    whileHover={{ scale: 1.05, y: -5 }}
                     style={{
                       borderColor: useTransform(
                         progressValue,
@@ -230,8 +232,8 @@ export default function Process() {
                       <CheckCircle2 className="w-4 h-4 text-[#f6ff82]" />
                     </motion.div>
 
-                    {/* Click indicator overlay */}
-                    <div className="absolute inset-0 rounded-full bg-[#f6ff82]/0 group-hover:bg-[#f6ff82]/10 transition-colors" />
+                    {/* Hover indicator overlay */}
+                    <div className="absolute inset-0 rounded-full bg-[#f6ff82]/0 group-hover:bg-[#f6ff82]/10 transition-colors duration-300" />
                   </motion.div>
 
                   {/* Step Number */}
@@ -276,95 +278,86 @@ export default function Process() {
                     {step.desc}
                   </motion.p>
 
-                  {/* Tap hint */}
-                  <span className={`mt-2 text-xs font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 ${isDark ? 'text-[#f6ff82]' : 'text-[#003942]'}`}>
-                    Tap for details →
-                  </span>
+                  {/* Hover Card - Positioned Above Step */}
+                  <AnimatePresence>
+                    {hoveredStep === index && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 w-72 z-50 pointer-events-none"
+                      >
+                        <div className={`rounded-xl shadow-2xl border overflow-hidden ${isDark ? 'bg-[#002428] border-[#003942]' : 'bg-white border-gray-200'}`}>
+                          {/* Header with gradient */}
+                          <div className="bg-gradient-to-r from-[#f6ff82] via-[#e8f074] to-[#d4e066] p-4">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-lg bg-[#003942]/20 flex items-center justify-center flex-shrink-0">
+                                <step.icon className="w-5 h-5 text-[#003942]" />
+                              </div>
+                              <div>
+                                <span className="text-[#003942] text-xs font-medium">
+                                  Stage 0{index + 1}
+                                </span>
+                                <h3 className="text-base font-bold text-[#003942]">
+                                  {step.details.heading}
+                                </h3>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Content */}
+                          <div className="p-4 space-y-3">
+                            {/* Overview */}
+                            <p className={`text-xs leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                              {step.details.overview}
+                            </p>
+
+                            {/* Duration Badge */}
+                            <div className="flex items-center gap-2">
+                              <Clock className="w-3.5 h-3.5 text-[#f6ff82]" />
+                              <span className={`text-xs font-medium ${isDark ? 'text-[#f6ff82]' : 'text-[#003942]'}`}>
+                                {step.details.duration}
+                              </span>
+                            </div>
+
+                            {/* Key Points - Show first 3 */}
+                            <div>
+                              <h4 className={`font-bold mb-2 text-xs ${isDark ? 'text-white' : 'text-[#003942]'}`}>
+                                Key Deliverables:
+                              </h4>
+                              <ul className="space-y-1.5">
+                                {step.details.points.slice(0, 3).map((point, idx) => (
+                                  <li key={idx} className="flex items-start gap-2 text-xs">
+                                    <CheckCircle2 className="w-3 h-3 text-[#f6ff82] shrink-0 mt-0.5" />
+                                    <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>
+                                      {point}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* More Points Indicator */}
+                            {step.details.points.length > 3 && (
+                              <p className={`text-xs italic ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
+                                + {step.details.points.length - 3} more included
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Arrow pointer */}
+                          <div className={`w-3 h-3 absolute -bottom-1.5 left-1/2 -translate-x-1/2 rotate-45 ${isDark ? 'bg-[#002428] border-r border-b border-[#003942]' : 'bg-white border-r border-b border-gray-200'}`} />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
               ))}
             </div>
           </div>
         </div>
       </section>
-
-      {/* ===== COMPACT DETAIL CARD BELOW GRID ===== */}
-      <AnimatePresence>
-        {selectedStep !== null && (
-          <motion.div
-            initial={{ opacity: 0, height: 0, marginTop: 0 }}
-            animate={{ opacity: 1, height: "auto", marginTop: 48 }}
-            exit={{ opacity: 0, height: 0, marginTop: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <div className="container mx-auto px-6 md:px-12 lg:px-20">
-              <motion.div
-                initial={{ y: -20 }}
-                animate={{ y: 0 }}
-                exit={{ y: -20 }}
-                className={`relative rounded-2xl shadow-2xl border overflow-hidden ${isDark ? 'bg-[#002428] border-[#003942]' : 'bg-white border-gray-100'}`}
-              >
-                {/* Header with gradient */}
-                <div className="bg-gradient-to-r from-[#f6ff82] via-[#e8f074] to-[#d4e066] p-6">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#003942]/20 flex items-center justify-center">
-                        {(() => {
-                          const StepIcon = steps[selectedStep].icon;
-                          return <StepIcon className="w-6 h-6 text-[#003942]" />;
-                        })()}
-                      </div>
-                      <div>
-                        <span className="text-[#003942] text-xs font-medium">
-                          Stage 0{selectedStep + 1}
-                        </span>
-                        <h3 className="text-xl font-bold text-[#003942]">
-                          {steps[selectedStep].details.heading}
-                        </h3>
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => setSelectedStep(null)}
-                      className="p-1.5 hover:bg-[#003942]/10 rounded-full transition-colors"
-                    >
-                      <X className="w-5 h-5 text-[#003942]" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 grid md:grid-cols-2 gap-6">
-                  {/* Left: Overview */}
-                  <div>
-                    <p className={`mb-4 leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                      {steps[selectedStep].details.overview}
-                    </p>
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#f6ff82]/20 rounded-full">
-                      <span className="w-1.5 h-1.5 bg-[#f6ff82] rounded-full" />
-                      <span className={`text-xs font-medium ${isDark ? 'text-[#f6ff82]' : 'text-[#003942]'}`}>
-                        Duration: {steps[selectedStep].details.duration}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Right: Points */}
-                  <div>
-                    <h4 className={`font-bold mb-3 text-sm ${isDark ? 'text-white' : 'text-[#003942]'}`}>What&apos;s Included:</h4>
-                    <ul className="space-y-2">
-                      {steps[selectedStep].details.points.slice(0, 4).map((point, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-[#f6ff82] shrink-0 mt-0.5" />
-                          <span className={isDark ? 'text-gray-400' : 'text-gray-600'}>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }
