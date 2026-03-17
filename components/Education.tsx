@@ -42,11 +42,11 @@ const bulletPoints = [
     title: "Real Estate DNA",
     description: "Deep industry knowledge baked into every solution we build.",
   },
-  {
-    icon: Rocket,
-    title: "End-to-End Service",
-    description: "From concept to launch and beyond, we handle everything.",
-  },
+  // {
+  //   icon: Rocket,
+  //   title: "End-to-End Service",
+  //   description: "From concept to launch and beyond, we handle everything.",
+  // },
 ];
 
 // Scrolling marquee items

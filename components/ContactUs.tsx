@@ -68,20 +68,20 @@ export default function ContactUs() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">First Name</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] outline-none transition-all" placeholder="John" />
+                    <input type="text" className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-[#003942] placeholder:text-gray-400 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] focus:placeholder:text-gray-400 outline-none transition-all" placeholder="John" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] outline-none transition-all" placeholder="Doe" />
+                    <input type="text" className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-[#003942] placeholder:text-gray-400 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] focus:placeholder:text-gray-400 outline-none transition-all" placeholder="Doe" />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                  <input type="email" className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] outline-none transition-all" placeholder="john@example.com" />
+                  <input type="email" className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-[#003942] placeholder:text-gray-400 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] focus:placeholder:text-gray-400 outline-none transition-all" placeholder="john@example.com" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
-                  <textarea rows={4} className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] outline-none transition-all" placeholder="Tell us about your project..." />
+                  <textarea rows={4} className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-[#003942] placeholder:text-gray-400 focus:border-[#f6ff82] focus:ring-1 focus:ring-[#f6ff82] focus:placeholder:text-gray-400 outline-none transition-all" placeholder="Tell us about your project..." />
                 </div>
                 <button className="w-full py-4 bg-gradient-to-r from-[#f6ff82] via-[#e8f074] to-[#d4e066] text-[#003942] font-bold rounded-lg hover:shadow-lg hover:shadow-[#f6ff82]/30 transition-all duration-300 flex items-center justify-center gap-2 group">
                   Send Message

@@ -210,7 +210,7 @@ export default function Pricing() {
           viewport={{ once: true }}
           className="text-center text-gray-500 text-sm mt-12"
         >
-          Need a custom package? <a href="#contact" className="text-[#003942] font-medium hover:underline">Contact us</a> for a tailored solution.
+          Need a custom package? <a href="#contact" className="text-[#f6ff82] font-medium hover:underline">Contact us</a> for a tailored solution.
         </motion.p>
       </div>
     </section>
